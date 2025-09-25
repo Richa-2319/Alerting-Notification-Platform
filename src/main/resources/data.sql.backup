@@ -1,0 +1,32 @@
+-- data.sql - Simplified seed data that waits for table creation
+-- Insert Teams
+INSERT INTO teams (name, description, created_at) VALUES
+('Engineering', 'Software development team', CURRENT_TIMESTAMP),
+('Marketing', 'Marketing and communications team', CURRENT_TIMESTAMP),
+('Operations', 'IT operations and infrastructure team', CURRENT_TIMESTAMP);
+
+-- Insert Users
+INSERT INTO users (username, name, email, is_admin, team_id, created_at) VALUES
+('admin', 'System Administrator', 'admin@company.com', true, 1, CURRENT_TIMESTAMP),
+('john.doe', 'John Doe', 'john.doe@company.com', false, 1, CURRENT_TIMESTAMP),
+('jane.smith', 'Jane Smith', 'jane.smith@company.com', false, 2, CURRENT_TIMESTAMP),
+('alice.johnson', 'Alice Johnson', 'alice.johnson@company.com', false, 3, CURRENT_TIMESTAMP);
+
+-- Insert Sample Alerts (simplified)
+INSERT INTO alerts (title, message, severity, delivery_type, visibility_type, status, start_time, reminder_frequency_hours, reminders_enabled, created_at, created_by) VALUES
+('System Maintenance', 'Maintenance tonight 10 PM to 2 AM', 'WARNING', 'IN_APP', 'ORGANIZATION', 'ACTIVE', CURRENT_TIMESTAMP, 2, true, CURRENT_TIMESTAMP, 1),
+('Security Update', 'Please update your password', 'CRITICAL', 'IN_APP', 'ORGANIZATION', 'ACTIVE', CURRENT_TIMESTAMP, 2, true, CURRENT_TIMESTAMP, 1);
+
+-- Insert User Alert Preferences
+INSERT INTO user_alert_preferences (user_id, alert_id, state, created_at) VALUES
+(1, 1, 'READ', CURRENT_TIMESTAMP),
+(2, 1, 'UNREAD', CURRENT_TIMESTAMP),
+(1, 2, 'READ', CURRENT_TIMESTAMP),
+(2, 2, 'UNREAD', CURRENT_TIMESTAMP);
+
+-- Insert Notification Deliveries
+INSERT INTO notification_deliveries (alert_id, user_id, delivery_type, sent_at, delivered) VALUES
+(1, 1, 'IN_APP', CURRENT_TIMESTAMP, true),
+(1, 2, 'IN_APP', CURRENT_TIMESTAMP, true),
+(2, 1, 'IN_APP', CURRENT_TIMESTAMP, true),
+(2, 2, 'IN_APP', CURRENT_TIMESTAMP, true);

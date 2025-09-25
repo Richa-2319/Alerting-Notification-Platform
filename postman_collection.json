@@ -1,0 +1,308 @@
+{
+  "info": {
+    "name": "Alerting & Notification Platform",
+    "description": "Complete API collection for testing the alerting platform",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api"
+    },
+    {
+      "key": "adminUserId",
+      "value": "1"
+    },
+    {
+      "key": "testUserId",
+      "value": "2"
+    }
+  ],
+  "item": [
+    {
+      "name": "Admin Operations",
+      "item": [
+        {
+          "name": "Create Organization Alert",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Id",
+                "value": "{{adminUserId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"System Maintenance Alert\",\n  \"message\": \"Scheduled maintenance will occur tonight from 10 PM to 2 AM. Please save your work.\",\n  \"severity\": \"WARNING\",\n  \"deliveryType\": \"IN_APP\",\n  \"visibilityType\": \"ORGANIZATION\",\n  \"expiryTime\": \"2024-12-31 23:59:59\",\n  \"remindersEnabled\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/alerts",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "alerts"]
+            }
+          }
+        },
+        {
+          "name": "Create Team Alert",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Id",
+                "value": "{{adminUserId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Engineering Team Meeting\",\n  \"message\": \"Weekly standup meeting tomorrow at 10 AM in Conference Room A.\",\n  \"severity\": \"INFO\",\n  \"deliveryType\": \"IN_APP\",\n  \"visibilityType\": \"TEAM\",\n  \"targetTeamIds\": [1],\n  \"expiryTime\": \"2024-12-25 18:00:00\",\n  \"remindersEnabled\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/alerts",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "alerts"]
+            }
+          }
+        },
+        {
+          "name": "Create User Alert",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Id",
+                "value": "{{adminUserId}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Personal Task Reminder\",\n  \"message\": \"Don't forget to submit your quarterly report by end of week.\",\n  \"severity\": \"WARNING\",\n  \"deliveryType\": \"IN_APP\",\n  \"visibilityType\": \"USER\",\n  \"targetUserIds\": [2],\n  \"expiryTime\": \"2024-12-28 17:00:00\",\n  \"remindersEnabled\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/alerts",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "alerts"]
+            }
+          }
+        },
+        {
+          "name": "Get All Alerts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/alerts",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "alerts"]
+            }
+          }
+        },
+        {
+          "name": "Get Alert by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/alerts/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "alerts", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Alert",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated System Maintenance Alert\",\n  \"message\": \"Maintenance window has been extended to 3 AM.\",\n  \"severity\": \"CRITICAL\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/alerts/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "alerts", "1"]
+            }
+          }
+        },
+        {
+          "name": "Archive Alert",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/alerts/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "alerts", "1"]
+            }
+          }
+        },
+        {
+          "name": "Trigger Manual Reminders",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/reminders/trigger",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "reminders", "trigger"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "User Operations",
+      "item": [
+        {
+          "name": "Get Active Alerts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "User-Id",
+                "value": "{{testUserId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/user/alerts/active",
+              "host": ["{{baseUrl}}"],
+              "path": ["user", "alerts", "active"]
+            }
+          }
+        },
+        {
+          "name": "Get Alert Preferences",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "User-Id",
+                "value": "{{testUserId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/user/alerts/preferences",
+              "host": ["{{baseUrl}}"],
+              "path": ["user", "alerts", "preferences"]
+            }
+          }
+        },
+        {
+          "name": "Get Snoozed Alerts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "User-Id",
+                "value": "{{testUserId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/user/alerts/snoozed",
+              "host": ["{{baseUrl}}"],
+              "path": ["user", "alerts", "snoozed"]
+            }
+          }
+        },
+        {
+          "name": "Mark Alert as Read",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "User-Id",
+                "value": "{{testUserId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/user/alerts/1/read",
+              "host": ["{{baseUrl}}"],
+              "path": ["user", "alerts", "1", "read"]
+            }
+          }
+        },
+        {
+          "name": "Mark Alert as Unread",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "User-Id",
+                "value": "{{testUserId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/user/alerts/1/unread",
+              "host": ["{{baseUrl}}"],
+              "path": ["user", "alerts", "1", "unread"]
+            }
+          }
+        },
+        {
+          "name": "Snooze Alert",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "User-Id",
+                "value": "{{testUserId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/user/alerts/1/snooze",
+              "host": ["{{baseUrl}}"],
+              "path": ["user", "alerts", "1", "snooze"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analytics",
+      "item": [
+        {
+          "name": "Get System Metrics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/analytics/system",
+              "host": ["{{baseUrl}}"],
+              "path": ["analytics", "system"]
+            }
+          }
+        },
+        {
+          "name": "Get Alert Metrics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/analytics/alerts/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["analytics", "alerts", "1"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
